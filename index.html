@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pirates at Sea</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #16384f; }
+  body { font: 16px/1.5 ui-monospace, Menlo, Consolas, monospace; color: #f7ecd0; user-select: none; }
+  canvas { display: block; }
+  .hud { position: fixed; pointer-events: none; text-shadow: 0 2px 0 #10283acc; }
+  #cross { left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px; background: #f7ecd0; box-shadow: 0 0 0 1px #10283a88; }
+  #read { right: 20px; top: 16px; text-align: right; }
+  #wind { display: inline-block; }
+  #prompt { left: 0; right: 0; bottom: 12vh; text-align: center; }
+  #prompt span { background: #10283add; padding: 8px 14px; }
+  #prompt span:empty { display: none; }
+  #gauge { left: 50%; bottom: 7vh; width: 240px; height: 8px; margin-left: -120px; background: #10283add; display: none; }
+  #gauge::before { content: ""; position: absolute; left: 119px; top: -4px; width: 2px; height: 16px; background: #f7ecd0; }
+  #needle { position: absolute; left: 114px; top: -4px; width: 12px; height: 16px; background: #e9b93c; }
+  #start { position: fixed; inset: 0; display: grid; place-items: center; background: #10283a99; cursor: pointer; }
+  #start > div { background: #10283a; padding: 28px 36px; max-width: 90vw; box-sizing: border-box; }
+  #title { position: fixed; inset: 0; z-index: 1; background: #02060a; cursor: pointer; transition: opacity .6s, visibility .6s; }
+  #title.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  #title img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  #title p { position: absolute; left: 0; right: 0; bottom: 3vh; text-align: center; font-size: clamp(16px, 2.6vh, 28px); text-shadow: 0 2px 0 #000, 0 0 12px #000; animation: blink 1.6s steps(2, jump-none) infinite; }
+  @keyframes blink { from { opacity: 1; } to { opacity: .35; } }
+  @media (max-aspect-ratio: 3/2) { #title img { object-fit: contain; } } /* keep the lettering whole on narrow windows */
+  @media (prefers-reduced-motion: reduce) { #title { transition: none; } #title p { animation: none; } }
+  h1 { font-size: 28px; margin: 0 0 14px; }
+  dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 20px; margin: 0 0 18px; }
+  dt { color: #e9b93c; } dd { margin: 0; }
+  p { margin: 0; }
+</style>
+</head>
+<body>
+<div id="cross" class="hud"></div>
+<div id="read" class="hud"><div id="speed"></div><div id="heading"></div><div>Wind <span id="wind">↑</span></div></div>
+<div id="prompt" class="hud"><span></span></div>
+<div id="gauge" class="hud"><div id="needle"></div></div>
+<div id="start"><div>
+  <h1>Pirates at Sea</h1>
+  <dl>
+    <dt>W A S D</dt><dd>Walk (Shift to run, Space to jump)</dd>
+    <dt>Mouse</dt><dd>Look around</dd>
+    <dt>E or click</dt><dd>Grab or let go of the rudder block, or climb aboard from the water</dd>
+    <dt>A / D</dt><dd>Twist the rudder while holding it</dd>
+    <dt>F</dt><dd>Drop anchor, or set sail again</dd>
+    <dt>V</dt><dd>See the ship from outside</dd>
+  </dl>
+  <p style="margin-bottom:18px">There is an island ahead. Run the bow up its beach to land.</p>
+  <p>Click to go aboard</p>
+</div></div>
+<div id="title">
+  <img src="/title.jpg" alt="Pirates at Sea">
+  <p>Click or press Enter to set sail</p>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
